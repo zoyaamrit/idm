@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Central Terminal · Station Map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="arch">
+      <span class="keystone" aria-hidden="true"></span>
+      <h1 class="engraved">Grand Central Terminal</h1>
+      <p class="subtitle engraved">Wayfinding</p>
+    </div>
+    <nav class="nav engraved" aria-label="Pages">
+      <a href="index.html">Exits</a>
+      <a href="map.html" aria-current="page">Station Map</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="arch panel" aria-labelledby="map-title">
+      <h2 id="map-title" class="engraved">Station Map</h2>
+      <hr class="rule">
+
+      <div class="map-frame">
+        <svg id="map" viewBox="0 0 600 440" role="img" aria-label="Simplified plan of Grand Central Terminal">
+          <!-- Upper-level tracks (north) -->
+          <rect x="60" y="20" width="480" height="110" fill="#e8d9bd" stroke="#2f5e52" stroke-width="2"/>
+          <g stroke="#5d8a7d" stroke-width="1.5">
+            <line x1="90"  y1="30" x2="90"  y2="120"/>
+            <line x1="130" y1="30" x2="130" y2="120"/>
+            <line x1="170" y1="30" x2="170" y2="120"/>
+            <line x1="210" y1="30" x2="210" y2="120"/>
+            <line x1="250" y1="30" x2="250" y2="120"/>
+            <line x1="290" y1="30" x2="290" y2="120"/>
+            <line x1="330" y1="30" x2="330" y2="120"/>
+            <line x1="370" y1="30" x2="370" y2="120"/>
+            <line x1="410" y1="30" x2="410" y2="120"/>
+            <line x1="450" y1="30" x2="450" y2="120"/>
+            <line x1="490" y1="30" x2="490" y2="120"/>
+          </g>
+          <text class="map-label" x="300" y="14" text-anchor="middle">UPPER LEVEL TRACKS</text>
+
+          <!-- Main Concourse with arched top -->
+          <path d="M140 300 V170 Q300 110 460 170 V300 Z" fill="#e8d9bd" stroke="#2f5e52" stroke-width="3"/>
+          <path d="M150 292 V176 Q300 122 450 176 V292 Z" fill="none" stroke="#5d8a7d" stroke-width="1"/>
+          <text class="map-label" x="300" y="285" text-anchor="middle">MAIN CONCOURSE</text>
+
+          <!-- Vanderbilt Hall (south) -->
+          <rect x="220" y="320" width="160" height="60" fill="#e8d9bd" stroke="#2f5e52" stroke-width="2"/>
+          <text class="map-label" x="300" y="354" text-anchor="middle">VANDERBILT HALL</text>
+
+          <!-- Passages -->
+          <rect x="285" y="300" width="30" height="20" fill="#d8c3a0" stroke="#2f5e52" stroke-width="1.5"/>
+          <rect x="285" y="380" width="30" height="30" fill="#d8c3a0" stroke="#2f5e52" stroke-width="1.5"/>
+          <rect x="460" y="215" width="80" height="26" fill="#d8c3a0" stroke="#2f5e52" stroke-width="1.5"/>
+          <text class="map-label" x="545" y="232">LEX</text>
+          <rect x="60" y="215" width="80" height="26" fill="#d8c3a0" stroke="#2f5e52" stroke-width="1.5"/>
+          <text class="map-label" x="55" y="232" text-anchor="end">VAND.</text>
+
+          <!-- Street -->
+          <text class="map-label" x="300" y="432" text-anchor="middle">42ND STREET</text>
+
+          <!-- Route (drawn by map.js) -->
+          <polyline id="route" points=""/>
+
+          <!-- You are here -->
+          <g id="you-are-here">
+            <circle cx="300" cy="405" r="9" fill="#141414"/>
+            <circle cx="300" cy="405" r="4" fill="#d8c3a0"/>
+            <text class="map-label" x="318" y="402">YOU ARE HERE</text>
+          </g>
+
+          <!-- Destination markers (filled by map.js) -->
+          <g id="markers"></g>
+        </svg>
+      </div>
+
+      <p id="directions" class="directions" aria-live="polite">Pick a destination on the map or below.</p>
+
+      <hr class="rule">
+      <h2 class="engraved">Destinations</h2>
+      <ul id="dest-list" class="choices"></ul>
+    </section>
+  </main>
+
+  <script src="map.js"></script>
+</body>
+</html>
