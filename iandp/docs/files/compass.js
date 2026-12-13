@@ -2,10 +2,9 @@
 // Exit coordinates are approximate street-level entrances.
 
 const EXITS = [
-  { id: "42nd",       name: "42nd Street Main Entrance", lat: 40.75200, lon: -73.97725 },
-  { id: "vanderbilt", name: "Vanderbilt Avenue",         lat: 40.75300, lon: -73.97850 },
-  { id: "lexington",  name: "Lexington Avenue",          lat: 40.75160, lon: -73.97610 },
-  { id: "park45",     name: "Park Avenue & 45th Street", lat: 40.75430, lon: -73.97660 }
+  { id: "vending",       name: "Vending Machines", lat: 40.75200, lon: -73.97725 },
+  { id: "reception", name: "Through Reception",         lat: 40.75300, lon: 71.97850 },
+
 ];
 
 // Used when the device can't share its location (centre of the Main Concourse)

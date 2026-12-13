@@ -1,0 +1,357 @@
+/* 370 Jay Street Wayfinding — shared styles
+   Palette taken from the floor-map UI templates */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --page: #f4f2ee;
+  --card: #fffdf9;
+  --card-border: #ddd5c9;
+  --cream: #f8f0e5;
+  --cream-border: #cfbfaa;
+  --sand: #f3e4c6;
+  --navy: #1e3f97;
+  --navy-dark: #142d72;
+  --navy-tint: #e8eefb;
+  --orange: #ec6a3c;
+  --title: #1f3a37;
+  --ink: #1b1d22;
+  --muted: #5d6066;
+  --rule: #cdbba5;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  background: var(--page);
+  padding: 24px 16px 40px;
+}
+
+/* ---------- Card shell (phone screen) ---------- */
+.screen {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-radius: 22px;
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+
+.screen.wide {
+  max-width: 1040px;
+  background: var(--cream);
+  border-color: var(--cream-border);
+  border-radius: 26px;
+  padding: 30px 28px 24px;
+}
+
+/* ---------- Header row ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.building {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--navy-tint);
+  padding: 3px 9px;
+  border-radius: 7px;
+}
+
+.target-name {
+  margin: 16px 0 2px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.target-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* wide map page title */
+.map-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-weight: 700;
+  color: var(--title);
+  letter-spacing: -0.01em;
+}
+
+.map-subtitle {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--title);
+  opacity: 0.85;
+}
+
+/* ---------- Compass panel ---------- */
+.stage {
+  margin-top: 18px;
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 18px 12px 14px;
+  text-align: center;
+}
+
+.compass {
+  width: min(230px, 70vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.compass svg { width: 100%; height: 100%; display: block; }
+
+#rose  { transition: transform 0.25s ease-out; transform-origin: 150px 150px; }
+#arrow { transition: transform 0.25s ease-out; transform-origin: 150px 150px; }
+
+.stage-caption {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---------- Info card (like "Next landmark") ---------- */
+.info-card {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1.5px solid #ece4d8;
+  border-radius: 12px;
+}
+
+.info-card .eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.status {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Round action buttons ---------- */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 18px 0 4px;
+}
+
+.btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.btn .disc {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn.soft .disc { background: var(--sand); color: var(--navy); }
+
+.btn svg { width: 22px; height: 22px; }
+
+.btn[hidden] { display: none; }
+
+.btn:active .disc { transform: translateY(1px); }
+
+/* ---------- Section heading ---------- */
+.section-label {
+  margin: 20px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Choice rows ---------- */
+.choices {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.screen.wide .choices {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 40px 9px 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid #cfcfd2;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.choice img {
+  width: 40px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.choice .label { font-weight: 600; font-size: 0.98rem; }
+
+.choice .dist {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* radio dot */
+.choice::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border: 1.5px solid #8b8d93;
+  border-radius: 50%;
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--navy-tint);
+  border-color: var(--navy);
+}
+
+.choice[aria-pressed="true"]::after {
+  border-color: var(--navy);
+  background: var(--navy);
+}
+
+.choice:focus-visible, .btn:focus-visible, .nav a:focus-visible, .dest-marker:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer nav ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.nav a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  border: 1px solid var(--navy);
+}
+
+.nav a[aria-current="page"] { 
+  background: var(--navy);
+  color: var(--cream); }
+
+/* ---------- Map ---------- */
+.map-frame { margin-top: 28px; }
+
+.map-frame svg { width: 100%; height: auto; display: block; }
+
+.map-label {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dest-marker { cursor: pointer; }
+.dest-marker circle { fill: #fff; stroke: var(--navy); stroke-width: 4; transition: fill 0.2s; }
+.dest-marker text { fill: var(--navy); }
+.dest-marker:hover circle, .dest-marker.active circle { fill: var(--navy); }
+.dest-marker:hover text, .dest-marker.active text { fill: #fff; }
+
+#route {
+  fill: none;
+  stroke: var(--navy-dark);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 12 10;
+  animation: march 1s linear infinite;
+}
+
+@keyframes march { to { stroke-dashoffset: -22; } }
+
+.map-rule {
+  margin: 26px 4px 0;
+  border: 0;
+  height: 1.5px;
+  background: var(--rule);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 4px 0;
+}
+
+.directions {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.legend img { width: 40px; height: auto; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #route { animation: none; }
+  #rose, #arrow { transition: none; }
+}

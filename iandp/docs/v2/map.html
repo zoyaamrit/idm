@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>370 Jay Street · Floor 2 map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="screen wide" aria-labelledby="map-title">
+    <h1 id="map-title" class="map-title">370 Jay Street</h1>
+    <p class="map-subtitle">Floor 2 · Media Commons</p>
+      <nav class="nav" aria-label="Pages">
+      <a href="index.html">Compass</a>
+      <a href="map.html" aria-current="page">View floor map</a>
+    </nav>
+
+    <div class="map-frame">
+      <svg id="map" viewBox="0 0 990 495" role="img" aria-label="Floor 2 plan of 370 Jay Street">
+        <image href="floor-map.png" x="0" y="0" width="990" height="495"/>
+
+        <!-- Route (drawn by map.js) -->
+        <polyline id="route" points=""/>
+
+        <!-- You are here: elevator lobby -->
+        <g id="you-are-here">
+          <circle cx="659" cy="326" r="11" fill="#ec6a3c" stroke="#fff" stroke-width="4"/>
+          <rect x="560" y="276" width="94" height="26" rx="7" fill="#fff" stroke="#1e3f97" stroke-width="1.5"/>
+          <text class="map-label" x="607" y="294" text-anchor="middle" fill="#1e3f97">You are here</text>
+        </g>
+
+        <!-- Destination markers (filled by map.js) -->
+        <g id="markers"></g>
+      </svg>
+    </div>
+
+    <hr class="map-rule">
+    <div class="legend">
+      <p id="directions" class="directions" aria-live="polite">A · Start at the elevator lobby, then pick a destination.</p>
+      <img src="icon-stairs.png" alt="">
+    </div>
+
+    <p class="section-label">Destinations</p>
+    <ul id="dest-list" class="choices"></ul>
+
+  
+  </main>
+
+  <script src="map.js"></script>
+</body>
+</html>

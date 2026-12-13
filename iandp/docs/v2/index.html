@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WayFinder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="screen" aria-labelledby="target-name">
+    <div class="topbar">
+      <p class="building">370 Jay Street</p>
+      <span class="pill">Floor 2</span>
+    </div>
+
+    <h1 id="target-name" class="target-name">Locating…</h1>
+    <p id="target-meta" class="target-meta"></p>
+
+
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">Compass</a>
+      <a href="map.html">View floor map</a>
+    </nav>
+
+    <div class="stage">
+      <div class="compass" role="img" aria-label="Compass arrow pointing to the selected destination">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <!-- rings -->
+          <circle cx="150" cy="150" r="144" fill="#fbf1dd" stroke="#8a6c4c" stroke-width="3"/>
+          <circle cx="150" cy="150" r="130" fill="none" stroke="#c9ad85" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="96" fill="none" stroke="#c9ad85" stroke-width="1"/>
+
+          <!-- rotating rose -->
+          <g id="rose">
+            <g stroke="#1e3f97" stroke-width="3" stroke-linecap="round">
+              <line x1="150" y1="18" x2="150" y2="34"/>
+              <line x1="150" y1="266" x2="150" y2="282"/>
+              <line x1="18" y1="150" x2="34" y2="150"/>
+              <line x1="266" y1="150" x2="282" y2="150"/>
+            </g>
+            <g stroke="#c9ad85" stroke-width="2" stroke-linecap="round">
+              <line x1="57" y1="57" x2="66" y2="66"/>
+              <line x1="243" y1="57" x2="234" y2="66"/>
+              <line x1="57" y1="243" x2="66" y2="234"/>
+              <line x1="243" y1="243" x2="234" y2="234"/>
+            </g>
+            <g font-family="Manrope, system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1b1d22">
+              <text x="150" y="58" fill="#ec6a3c">N</text>
+              <text x="150" y="258">S</text>
+              <text x="250" y="157">E</text>
+              <text x="50" y="157">W</text>
+            </g>
+          </g>
+
+          <!-- arrow -->
+          <g id="arrow">
+            <polygon points="150,44 172,160 150,148 128,160" fill="#1e3f97" stroke="#142d72" stroke-width="1.5" stroke-linejoin="round"/>
+            <polygon points="150,148 172,160 150,232 128,160" fill="#f3e4c6" stroke="#8a6c4c" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+          <circle cx="150" cy="150" r="9" fill="#142d72"/>
+          <circle cx="150" cy="150" r="4" fill="#fbf1dd"/>
+        </svg>
+      </div>
+      <p class="stage-caption">Follow the blue arrow</p>
+    </div>
+
+    <div class="info-card">
+      <span class="eyebrow">Compass status</span>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <button id="enable-compass" class="btn" type="button">
+        <span class="disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor"/></svg>
+        </span>
+        Enable compass
+      </button>
+      <button id="use-nearest" class="btn soft" type="button" hidden>
+        <span class="disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/></svg>
+        </span>
+        Nearest
+      </button>
+    </div>
+
+    <p class="section-label">Select Destination</p>
+    <ul id="exit-list" class="choices"></ul>
+
+  </main>
+
+  <script src="compass.js"></script>
+</body>
+</html>
